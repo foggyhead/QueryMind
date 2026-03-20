@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F5F0E8;
+  --surface: #FAFAF7;
+  --card: #FFFFFF;
+  --border: #D4CDB8;
+  --border-card: #E0D9CC;
+  --text: #1A1A1A;
+  --text-secondary: #6B6358;
+  --accent: #C84B31;
+  --success: #2D6A4F;
+  --warning: #D4860A;
+  --hover: #EDE8DC;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+/* Remove ALL border radius globally */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+/* Newspaper divider */
+.divider-thick {
+  border-top: 2px solid #1A1A1A;
+}
+
+.divider-thin {
+  border-top: 1px solid #D4CDB8;
+}
+
+/* Query input style */
+.query-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--text);
+  outline: none;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+  width: 100%;
+  resize: none;
+}
+
+.query-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.query-input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 0.8s ease-in-out infinite;
+}
+
+/* Chip tag */
+.chip {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: var(--text);
+  color: var(--text);
+  background: var(--hover);
+}
+
+/* Active tab */
+.tab-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.tab-inactive {
+  background: transparent;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border);
+}
+
+.tab-inactive:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+/* Newspaper table */
+.newspaper-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+
+.newspaper-table thead th {
+  background: var(--text);
+  color: var(--bg);
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--text);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.newspaper-table thead th:hover {
+  background: #333;
+}
+
+.newspaper-table tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+.newspaper-table tbody tr:nth-child(odd) {
+  background: var(--card);
+}
+
+.newspaper-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.newspaper-table tbody td {
+  padding: 7px 12px;
+  border: 1px solid var(--border-card);
+  color: var(--text);
+  vertical-align: top;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Solid button */
+.btn-solid {
+  background: var(--text);
+  color: var(--bg);
+  border: 2px solid var(--text);
+  padding: 10px 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-outline:hover {
+  background: var(--hover);
+  border-color: var(--text);
+}
+
+/* Step list */
+.step-done {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.step-current {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.step-pending {
+  color: var(--border);
+}
+
+/* ── Mobile responsive ── */
+@media (max-width: 768px) {
+  .query-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .query-left-panel {
+    border-right: none !important;
+    border-bottom: 2px solid #1A1A1A !important;
+    max-height: none !important;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .schema-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  nav {
+    padding: 0 20px !important;
+  }
+
+  .page-content {
+    padding: 40px 20px !important;
+  }
+
+  .hero-headline {
+    font-size: 42px !important;
+  }
+
+  .newspaper-table td,
+  .newspaper-table th {
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+}
